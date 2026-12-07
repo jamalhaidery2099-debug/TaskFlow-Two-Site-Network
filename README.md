@@ -64,9 +64,9 @@ The two routers are directly connected through their GigabitEthernet0/1 interfac
 
 The network is divided into three subnets:
 
-- Head Office LAN: 10.10.10.0/24
-- Branch Office LAN: 10.10.20.0/24
-- Router-to-Router Link: 10.10.255.0/30
+- Head Office LAN: 10.10.10.0/24 — Subnet Mask: 255.255.255.0
+- Branch Office LAN: 10.10.20.0/24 — Subnet Mask: 255.255.255.0
+- Router-to-Router Link: 10.10.255.0/30 — Subnet Mask: 255.255.255.252
 
 Each office uses its router as the default gateway. The routers communicate through a point-to-point connection.
 

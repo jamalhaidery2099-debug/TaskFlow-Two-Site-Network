@@ -1,7 +1,7 @@
 SW1-HO#show running-config
 Building configuration...
 
-Current configuration : 1080 bytes
+Current configuration : 1174 bytes
 !
 version 12.2
 no service timestamps log datetime msec
@@ -19,8 +19,10 @@ spanning-tree mode pvst
 spanning-tree extend system-id
 !
 interface FastEthernet0/1
+ description Link to PC1-Dev
 !
 interface FastEthernet0/2
+ description Link to PC2-Support
 !
 interface FastEthernet0/3
 !
@@ -65,6 +67,7 @@ interface FastEthernet0/22
 interface FastEthernet0/23
 !
 interface FastEthernet0/24
+ description Link to R1-HO G0/0
 !
 interface GigabitEthernet0/1
 !
@@ -88,5 +91,4 @@ line vty 5 15
 !
 !
 end
-
 

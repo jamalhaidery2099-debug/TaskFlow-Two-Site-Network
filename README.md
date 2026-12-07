@@ -72,15 +72,19 @@ Each office uses its router as the default gateway. The routers communicate thro
 
 ## 6. Routing Configuration
 
-Static routing is configured to allow communication between the Head Office and Branch Office LANs.
+Static routing is configured between the two office LANs. These are specific network routes, not default routes.
 
-**R1-HO Configuration:**
-
+**R1-HO:**
 `ip route 10.10.20.0 255.255.255.0 10.10.255.2`
 
-**R2-Branch Configuration:**
+This route allows R1-HO to reach the Branch Office LAN (10.10.20.0/24) through R2-Branch.
 
+**R2-Branch:**
 `ip route 10.10.10.0 255.255.255.0 10.10.255.1`
+
+This route allows R2-Branch to reach the Head Office LAN (10.10.10.0/24) through R1-HO.
+
+No default route is configured in this project.
 
 ## 7. Connectivity Testing
 

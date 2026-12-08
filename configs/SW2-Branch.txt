@@ -1,7 +1,7 @@
 SW2-Branch#show running-config
 Building configuration...
 
-Current configuration : 1182 bytes
+Current configuration : 1292 bytes
 !
 version 12.2
 no service timestamps log datetime msec
@@ -19,10 +19,14 @@ spanning-tree mode pvst
 spanning-tree extend system-id
 !
 interface FastEthernet0/1
- description Link to PC3-Team1
+ description PC4-Team1
+ switchport access vlan 10
+ switchport mode access
 !
 interface FastEthernet0/2
- description Link to PC4-Team2
+ description PC5-Extra
+ switchport access vlan 20
+ switchport mode access
 !
 interface FastEthernet0/3
 !
@@ -67,7 +71,8 @@ interface FastEthernet0/22
 interface FastEthernet0/23
 !
 interface FastEthernet0/24
- description Link to R2-Branch G0/0
+ description Trunk to R2-Branch G0/0
+ switchport mode trunk
 !
 interface GigabitEthernet0/1
 !
@@ -91,4 +96,3 @@ line vty 5 15
 !
 !
 end
-

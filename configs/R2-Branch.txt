@@ -1,7 +1,7 @@
 R2-Branch#show running-config
 Building configuration...
 
-Current configuration : 768 bytes
+Current configuration : 1091 bytes
 !
 version 15.1
 no service timestamps log datetime msec
@@ -43,9 +43,17 @@ spanning-tree mode pvst
 !
 !
 interface GigabitEthernet0/0
- ip address 10.10.20.1 255.255.255.0
+ no ip address
  duplex auto
  speed auto
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.10.20.1 255.255.255.192
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.10.20.65 255.255.255.192
 !
 interface GigabitEthernet0/1
  ip address 10.10.255.2 255.255.255.252
@@ -64,6 +72,9 @@ interface Vlan1
 !
 ip classless
 ip route 10.10.10.0 255.255.255.0 10.10.255.1 
+ip route 10.10.10.0 255.255.255.192 10.10.255.1 
+ip route 10.10.10.64 255.255.255.192 10.10.255.1 
+ip route 10.10.10.128 255.255.255.224 10.10.255.1 
 !
 ip flow-export version 9
 !

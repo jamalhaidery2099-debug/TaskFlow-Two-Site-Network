@@ -1,32 +1,19 @@
-# TaskFlow Software - Ping Test Results
+TASK 2 - PING TEST RESULTS
 
-## Test 1: Head Office to Branch Office
-
-Source: PC1-Dev  
-Destination: PC3-Team1  
-Command: ping 10.10.20.10
-
+Test 1:
+Source: PC1-Dev
+Destination: PC4-Team1
+Destination IP: 10.10.20.10
 Result: Successful
 
-- Packets Sent: 4
-- Packets Received: 4
-- Packets Lost: 0
-- Packet Loss: 0%
-- Average Response Time: 10 ms
-
-## Test 2: Branch Office to Head Office
-
-Source: PC3-Team1  
-Destination: PC1-Dev  
-Command: ping 10.10.10.10
-
+Test 2:
+Source: PC2-Support
+Destination: PC4-Team1
+Destination IP: 10.10.20.10
 Result: Successful
 
-- Packets Sent: 4
-- Packets Received: 4
-- Packets Lost: 0
-- Packet Loss: 0%
-- Average Response Time: 7 ms
-
-Conclusion:
-Both office networks successfully communicated with each other.
+Test 3:
+Source: PC3-Admin
+Destination: PC4-Team1
+Destination IP: 10.10.20.10
+Result: Successful

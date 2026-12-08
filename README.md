@@ -1,132 +1,185 @@
 # TaskFlow Two-Site Office Network
+## Task 2: VLANs, VLSM Subnetting, Trunking & Inter-VLAN Routing
 
-## 1. Project Overview
+### 1. Project Overview
+This project demonstrates the implementation of a two-site enterprise network connecting a Head Office (HO) and a Branch Office using Cisco routers and switches.
 
-This project demonstrates a basic two-site office network for TaskFlow Software using Cisco Packet Tracer.
+The network is designed with VLAN segmentation, VLSM subnetting, IEEE 802.1Q trunk links, Router-on-a-Stick configuration, and static routing to provide communication between departments and across both sites.
 
-The network connects the Head Office (HO) and Branch Office through two Cisco 2911 routers. Each office has its own LAN, one Cisco 2960 switch, and two PCs.
+### 2. Network Topology
 
-Static routing is configured to enable communication between both office networks.
+The network consists of:
 
-## 2. Network Devices
+- 2 Cisco 2911 Routers
+- 2 Cisco 2960 Switches
+- 5 End Devices (PCs)
+- 3 VLANs at Head Office
+- 2 VLANs at Branch Office
 
-| Device | Model | Location |
+**Head Office Devices**
+- R1-HO
+- SW1-HO
+- PC1-Dev
+- PC2-Support
+- PC3-Admin
+
+**Branch Office Devices**
+- R2-Branch
+- SW2-Branch
+- PC4-Team1
+- PC5-Extra
+
+### 3. VLAN Configuration
+
+| Site | VLAN ID | VLAN Name | Department |
+|---|---:|---|---|
+| Head Office | 10 | DEV | Development |
+| Head Office | 20 | SUPPORT | Support |
+| Head Office | 30 | ADMIN | Administration |
+| Branch | 10 | DEV | Development |
+| Branch | 20 | SUPPORT | Support |
+
+VLANs logically separate departments and reduce unnecessary broadcast traffic.
+
+### 4. VLSM Subnetting
+
+VLSM (Variable Length Subnet Masking) is used to allocate IP addresses efficiently according to departmental requirements.
+
+| Site | VLAN | Network Address | Prefix | Subnet Mask | Usable Hosts |
+|---|---|---|---|---|---:|
+| HO | DEV | 10.10.10.0 | /26 | 255.255.255.192 | 62 |
+| HO | SUPPORT | 10.10.10.64 | /26 | 255.255.255.192 | 62 |
+| HO | ADMIN | 10.10.10.128 | /27 | 255.255.255.224 | 30 |
+| Branch | DEV | 10.10.20.0 | /26 | 255.255.255.192 | 62 |
+| Branch | SUPPORT | 10.10.20.64 | /26 | 255.255.255.192 | 62 |
+
+#### VLSM Calculation
+
+**For /26:**
+- Total IP addresses = 2⁶ = 64
+- Usable host addresses = 64 − 2 = 62
+- Subnet mask = 255.255.255.192
+- Block size = 64
+
+**For /27:**
+- Total IP addresses = 2⁵ = 32
+- Usable host addresses = 32 − 2 = 30
+- Subnet mask = 255.255.255.224
+- Block size = 32
+
+### 5. IP Addressing Table
+
+| Device | VLAN | IP Address | Subnet Mask | Default Gateway |
+|---|---:|---|---|---|
+| R1-HO G0/0.10 | 10 | 10.10.10.1 | 255.255.255.192 | — |
+| R1-HO G0/0.20 | 20 | 10.10.10.65 | 255.255.255.192 | — |
+| R1-HO G0/0.30 | 30 | 10.10.10.129 | 255.255.255.224 | — |
+| R2-Branch G0/0.10 | 10 | 10.10.20.1 | 255.255.255.192 | — |
+| R2-Branch G0/0.20 | 20 | 10.10.20.65 | 255.255.255.192 | — |
+| R1-HO G0/1 | — | 10.10.255.1 | 255.255.255.252 | — |
+| R2-Branch G0/1 | — | 10.10.255.2 | 255.255.255.252 | — |
+| PC1-Dev | 10 | 10.10.10.10 | 255.255.255.192 | 10.10.10.1 |
+| PC2-Support | 20 | 10.10.10.70 | 255.255.255.192 | 10.10.10.65 |
+| PC3-Admin | 30 | 10.10.10.130 | 255.255.255.224 | 10.10.10.129 |
+| PC4-Team1 | 10 | 10.10.20.10 | 255.255.255.192 | 10.10.20.1 |
+| PC5-Extra | 20 | 10.10.20.70 | 255.255.255.192 | 10.10.20.65 |
+
+### 6. Switch Port Configuration
+
+**SW1-HO**
+| Interface | Connected Device | Configuration |
 |---|---|---|
-| R1-HO | Cisco 2911 Router | Head Office |
-| R2-Branch | Cisco 2911 Router | Branch Office |
-| SW1-HO | Cisco 2960 Switch | Head Office |
-| SW2-Branch | Cisco 2960 Switch | Branch Office |
-| PC1-Dev | PC | Head Office |
-| PC2-Support | PC | Head Office |
-| PC3-Team1 | PC | Branch Office |
-| PC4-Team2 | PC | Branch Office |
+| Fa0/1 | PC1-Dev | Access VLAN 10 |
+| Fa0/2 | PC2-Support | Access VLAN 20 |
+| Fa0/3 | PC3-Admin | Access VLAN 30 |
+| Fa0/24 | R1-HO G0/0 | 802.1Q Trunk |
 
-## 3. Network Topology and Connections
-
-### Head Office Connections
-
-| Connected Device | Interface / Port | Connected To |
+**SW2-Branch**
+| Interface | Connected Device | Configuration |
 |---|---|---|
-| R1-HO | GigabitEthernet0/0 | SW1-HO Fa0/24 |
-| PC1-Dev | Fa0 | SW1-HO Fa0/1 |
-| PC2-Support | Fa0 | SW1-HO Fa0/2 |
+| Fa0/1 | PC4-Team1 | Access VLAN 10 |
+| Fa0/2 | PC5-Extra | Access VLAN 20 |
+| Fa0/24 | R2-Branch G0/0 | 802.1Q Trunk |
 
-### Branch Office Connections
+### 7. Router-on-a-Stick Configuration
 
-| Connected Device | Interface / Port | Connected To |
-|---|---|---|
-| R2-Branch | GigabitEthernet0/0 | SW2-Branch Fa0/24 |
-| PC3-Team1 | Fa0 | SW2-Branch Fa0/1 |
-| PC4-Team2 | Fa0 | SW2-Branch Fa0/2 |
+Router-on-a-Stick is implemented using subinterfaces on the routers. Each subinterface is assigned to a VLAN using IEEE 802.1Q encapsulation.
 
-### Router-to-Router Connection
+**R1-HO**
+- G0/0.10 — VLAN 10 (DEV)
+- G0/0.20 — VLAN 20 (SUPPORT)
+- G0/0.30 — VLAN 30 (ADMIN)
 
-| Router | Interface | Connected Router | Interface |
-|---|---|---|---|
-| R1-HO | GigabitEthernet0/1 | R2-Branch | GigabitEthernet0/1 |
+**R2-Branch**
+- G0/0.10 — VLAN 10 (DEV)
+- G0/0.20 — VLAN 20 (SUPPORT)
 
-The two routers are directly connected through their GigabitEthernet0/1 interfaces.
+The physical G0/0 interfaces carry tagged VLAN traffic through trunk links.
 
-## 4. IP Addressing Plan
+### 8. Static Routing
 
-| Device | Interface | IP Address | Subnet Mask | Default Gateway |
-|---|---|---|---|---|
-| R1-HO | G0/0 | 10.10.10.1 | 255.255.255.0 | N/A |
-| R1-HO | G0/1 | 10.10.255.1 | 255.255.255.252 | N/A |
-| R2-Branch | G0/0 | 10.10.20.1 | 255.255.255.0 | N/A |
-| R2-Branch | G0/1 | 10.10.255.2 | 255.255.255.252 | N/A |
-| PC1-Dev | NIC | 10.10.10.10 | 255.255.255.0 | 10.10.10.1 |
-| PC2-Support | NIC | 10.10.10.11 | 255.255.255.0 | 10.10.10.1 |
-| PC3-Team1 | NIC | 10.10.20.10 | 255.255.255.0 | 10.10.20.1 |
-| PC4-Team2 | NIC | 10.10.20.11 | 255.255.255.0 | 10.10.20.1 |
+Static routes are configured between R1-HO and R2-Branch to enable communication between all VLAN subnets.
 
-## 5. Network Design
+**R1-HO routes**
+- 10.10.20.0/26 via 10.10.255.2
+- 10.10.20.64/26 via 10.10.255.2
 
-The network is divided into three subnets:
+**R2-Branch routes**
+- 10.10.10.0/26 via 10.10.255.1
+- 10.10.10.64/26 via 10.10.255.1
+- 10.10.10.128/27 via 10.10.255.1
 
-- Head Office LAN: 10.10.10.0/24 — Subnet Mask: 255.255.255.0
-- Branch Office LAN: 10.10.20.0/24 — Subnet Mask: 255.255.255.0
-- Router-to-Router Link: 10.10.255.0/30 — Subnet Mask: 255.255.255.252
+### 9. Connectivity Testing
 
-Each office uses its router as the default gateway. The routers communicate through a point-to-point connection.
+Connectivity was tested using ping and traceroute commands.
 
-## 6. Routing Configuration
+**Gateway Testing**
+- PC1-Dev to 10.10.10.1
+- PC2-Support to 10.10.10.65
+- PC3-Admin to 10.10.10.129
+- PC4-Team1 to 10.10.20.1
+- PC5-Extra to 10.10.20.65
 
-Static routing is configured between the two office LANs. These are specific network routes, not default routes.
+**Inter-Site Testing**
+- PC1-Dev to PC4-Team1
+- PC4-Team1 to PC1-Dev
 
-**R1-HO:**
-`ip route 10.10.20.0 255.255.255.0 10.10.255.2`
+**Traceroute**
+- PC1-Dev to 10.10.20.10
 
-This route allows R1-HO to reach the Branch Office LAN (10.10.20.0/24) through R2-Branch.
+Screenshots of the connectivity tests are stored in the `outputs/` directory.
 
-**R2-Branch:**
-`ip route 10.10.10.0 255.255.255.0 10.10.255.1`
+### 10. Project Structure
 
-This route allows R2-Branch to reach the Head Office LAN (10.10.10.0/24) through R1-HO.
+```text
+TaskFlow-Two-Site-Network/
+│
+├── configs/
+│   ├── R1-HO.txt
+│   ├── R2-Branch.txt
+│   ├── SW1-HO.txt
+│   └── SW2-Branch.txt
+│
+├── outputs/
+│   ├── PC1-Gateway-Ping.png
+│   ├── Cross-Site-Ping.png
+│   └── Traceroute-Test.png
+│
+├── README.md
+└── TaskFlow-Network.pkt
+```
 
-No default route is configured in this project.
-
-## 7. Connectivity Testing
-
-Connectivity was tested using ICMP ping commands.
-
-| Source | Destination | Result |
-|---|---|---|
-| PC1-Dev | PC3-Team1 | Successful (4/4 replies) |
-| PC3-Team1 | PC1-Dev | Successful (4/4 replies) |
-| R1-HO | R2-Branch | Successful (5/5 replies) |
-
-All listed connectivity tests were successful with 0% packet loss.
-
-## 8. Technologies Used
+### 11. Technologies Used
 
 - Cisco Packet Tracer
-- Cisco 2911 Routers
-- Cisco 2960 Switches
-- IPv4 Addressing and Subnetting
-- Static Routing
-- Ethernet Connectivity
-- ICMP Ping Testing
-
-## 9. Project Structure
-
-- `TaskFlow-Network.pkt` – Cisco Packet Tracer project file
-- `configs/` – Router and switch configuration files
-- `outputs/` – PC-to-PC and router-to-router ping test results
-- `README.md` – Project documentation, topology and IP addressing details
-
-## 10. Future Improvements
-
+- Cisco IOS CLI
 - VLAN Configuration
-- Trunking and Inter-VLAN Routing
-- OSPF Dynamic Routing
-- HSRP Gateway Redundancy
-- Network Failover Testing
+- VLSM Subnetting
+- IEEE 802.1Q Trunking
+- Router-on-a-Stick
+- Static Routing
+- Ping and Traceroute
 
-## 11. Author
+### 12. Conclusion
 
-Muhammad Jamal
-
-## 12. Project Status
-
-**Task 1 – Basic Two-Site Network Connectivity: Completed**
+The project demonstrates a segmented two-site office network using VLANs, VLSM, trunk links, Router-on-a-Stick, and static routing. The design provides logical departmental separation and enables communication between Head Office and Branch Office networks.

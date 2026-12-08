@@ -1,7 +1,7 @@
 R2-Branch#show running-config
 Building configuration...
 
-Current configuration : 1091 bytes
+Current configuration : 994 bytes
 !
 version 15.1
 no service timestamps log datetime msec
@@ -71,9 +71,7 @@ interface Vlan1
  shutdown
 !
 ip classless
-ip route 10.10.10.0 255.255.255.0 10.10.255.1 
-ip route 10.10.10.0 255.255.255.192 10.10.255.1 
-ip route 10.10.10.64 255.255.255.192 10.10.255.1 
+ip route 10.10.10.0 255.255.255.128 10.10.255.1 
 ip route 10.10.10.128 255.255.255.224 10.10.255.1 
 !
 ip flow-export version 9

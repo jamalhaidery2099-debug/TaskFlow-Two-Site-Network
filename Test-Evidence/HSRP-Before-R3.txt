@@ -1,0 +1,6 @@
+R3-HO#show standby brief
+
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Gig         10   100 P Standby  10.10.10.2      local           10.10.10.1
+Gig         20   100 P Standby  10.10.10.66     local           10.10.10.65
+Gig         30   100 P Standby  10.10.10.130    local           10.10.10.129

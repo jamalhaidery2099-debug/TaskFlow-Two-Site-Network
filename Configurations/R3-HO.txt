@@ -1,0 +1,44 @@
+
+hostname R3-HO
+!
+ip cef
+!
+interface GigabitEthernet0/0
+ no ip address
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.10.10.3 255.255.255.192
+ standby 10 ip 10.10.10.1
+ standby 10 preempt
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.10.10.67 255.255.255.192
+ standby 20 ip 10.10.10.65
+ standby 20 preempt
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.10.10.131 255.255.255.224
+ standby 30 ip 10.10.10.129
+ standby 30 preempt
+!
+interface GigabitEthernet0/1
+ ip address 10.10.255.5 255.255.255.252
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ passive-interface GigabitEthernet0/0.10
+ passive-interface GigabitEthernet0/0.20
+ passive-interface GigabitEthernet0/0.30
+ network 10.10.10.0 0.0.0.63 area 0
+ network 10.10.10.64 0.0.0.63 area 0
+ network 10.10.10.128 0.0.0.31 area 0
+ network 10.10.255.4 0.0.0.3 area 0
+!
+ip classless

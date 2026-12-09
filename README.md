@@ -1,199 +1,232 @@
-# TaskFlow Two-Site Office Network
-## Task 2: VLANs, VLSM Subnetting, Trunking & Inter-VLAN Routing
+ 
 
-### 1. Project Overview
-This project demonstrates the implementation of a two-site enterprise network connecting a Head Office (HO) and a Branch Office using Cisco routers and switches.
+---
 
-The network is designed with VLAN segmentation, VLSM subnetting, IEEE 802.1Q trunk links, Router-on-a-Stick configuration, and static routing to provide communication between departments and across both sites.
+# Task 3: OSPF Routing, HSRP Redundancy & Network Failover
 
-### 2. Network Topology
+## 1. Project Overview
 
-The network consists of:
+Task 3 upgrades the existing two-site office network by replacing static routing with Open Shortest Path First (OSPF) and introducing Hot Standby Router Protocol (HSRP) at the Head Office.
 
-- 2 Cisco 2911 Routers
-- 2 Cisco 2960 Switches
-- 5 End Devices (PCs)
-- 3 VLANs at Head Office
-- 2 VLANs at Branch Office
+A second Head Office router (R3-HO) was added to provide gateway redundancy. HSRP allows the network to maintain gateway availability if the primary router becomes unavailable.
 
-**Head Office Devices**
-- R1-HO
-- SW1-HO
+The implementation includes:
+- Dynamic routing using OSPF Process 1, Area 0.
+- Two Head Office routers: R1-HO and R3-HO.
+- HSRP redundancy for Head Office VLAN gateways.
+- A dedicated R3-HO to R2-Branch routing link.
+- Failover testing by shutting down the active router's LAN interface.
+- Connectivity verification before and after failover.
+
+## 2. Updated Network Topology
+
+The updated network consists of:
+
+- 3 Cisco 2911 routers.
+- 2 Cisco 2960 switches.
+- 5 end devices.
+- 3 Head Office VLANs.
+- 2 Branch Office VLANs.
+- OSPF dynamic routing.
+- HSRP gateway redundancy.
+
+### Devices
+
+**Head Office**
+- R1-HO — Primary router and HSRP Active router under normal conditions.
+- R3-HO — Secondary router and HSRP Standby router under normal conditions.
+- SW1-HO — Head Office switch.
 - PC1-Dev
 - PC2-Support
 - PC3-Admin
 
-**Branch Office Devices**
-- R2-Branch
-- SW2-Branch
+**Branch Office**
+- R2-Branch — Branch router.
+- SW2-Branch — Branch switch.
 - PC4-Team1
 - PC5-Extra
 
-### 3. VLAN Configuration
+## 3. Updated IP Addressing
 
-| Site | VLAN ID | VLAN Name | Department |
-|---|---:|---|---|
-| Head Office | 10 | DEV | Development |
-| Head Office | 20 | SUPPORT | Support |
-| Head Office | 30 | ADMIN | Administration |
-| Branch | 10 | DEV | Development |
-| Branch | 20 | SUPPORT | Support |
+### Head Office VLANs
 
-VLANs logically separate departments and reduce unnecessary broadcast traffic.
-VLAN IDs are locally significant at each site. Although VLAN 10 is used at both Head Office and Branch, each site has its own separate IP subnet (10.10.10.0/26 at Head Office and 10.10.20.0/26 at Branch). The same VLAN ID does not mean the VLAN is extended between the two sites.
+| VLAN | Department | Network | Subnet Mask | HSRP Virtual Gateway |
+|---|---|---|---|---|
+| 10 | DEV | 10.10.10.0/26 | 255.255.255.192 | 10.10.10.1 |
+| 20 | SUPPORT | 10.10.10.64/26 | 255.255.255.192 | 10.10.10.65 |
+| 30 | ADMIN | 10.10.10.128/27 | 255.255.255.224 | 10.10.10.129 |
 
-### 4. VLSM Subnetting
+### Head Office Router Addresses
 
-VLSM (Variable Length Subnet Masking) is used to allocate IP addresses efficiently according to departmental requirements.
-
-| Site | VLAN | Network Address | Prefix | Subnet Mask | Usable Hosts |
-|---|---|---|---|---|---:|
-| HO | DEV | 10.10.10.0 | /26 | 255.255.255.192 | 62 |
-| HO | SUPPORT | 10.10.10.64 | /26 | 255.255.255.192 | 62 |
-| HO | ADMIN | 10.10.10.128 | /27 | 255.255.255.224 | 30 |
-| Branch | DEV | 10.10.20.0 | /26 | 255.255.255.192 | 62 |
-| Branch | SUPPORT | 10.10.20.64 | /26 | 255.255.255.192 | 62 |
-
-#### VLSM Calculation
-
-**For /26:**
-- Total IP addresses = 2⁶ = 64
-- Usable host addresses = 64 − 2 = 62
-- Subnet mask = 255.255.255.192
-- Block size = 64
-
-**For /27:**
-- Total IP addresses = 2⁵ = 32
-- Usable host addresses = 32 − 2 = 30
-- Subnet mask = 255.255.255.224
-- Block size = 32
-
-### 5. IP Addressing Table
-
-| Device | VLAN | IP Address | Subnet Mask | Default Gateway |
-|---|---:|---|---|---|
-| R1-HO G0/0.10 | 10 | 10.10.10.1 | 255.255.255.192 | — |
-| R1-HO G0/0.20 | 20 | 10.10.10.65 | 255.255.255.192 | — |
-| R1-HO G0/0.30 | 30 | 10.10.10.129 | 255.255.255.224 | — |
-| R2-Branch G0/0.10 | 10 | 10.10.20.1 | 255.255.255.192 | — |
-| R2-Branch G0/0.20 | 20 | 10.10.20.65 | 255.255.255.192 | — |
-| R1-HO G0/1 | — | 10.10.255.1 | 255.255.255.252 | — |
-| R2-Branch G0/1 | — | 10.10.255.2 | 255.255.255.252 | — |
-| PC1-Dev | 10 | 10.10.10.10 | 255.255.255.192 | 10.10.10.1 |
-| PC2-Support | 20 | 10.10.10.70 | 255.255.255.192 | 10.10.10.65 |
-| PC3-Admin | 30 | 10.10.10.130 | 255.255.255.224 | 10.10.10.129 |
-| PC4-Team1 | 10 | 10.10.20.10 | 255.255.255.192 | 10.10.20.1 |
-| PC5-Extra | 20 | 10.10.20.70 | 255.255.255.192 | 10.10.20.65 |
-
-### 6. Switch Port Configuration
-
-**SW1-HO**
-| Interface | Connected Device | Configuration |
+| Router | Interface | IP Address |
 |---|---|---|
-| Fa0/1 | PC1-Dev | Access VLAN 10 |
-| Fa0/2 | PC2-Support | Access VLAN 20 |
-| Fa0/3 | PC3-Admin | Access VLAN 30 |
-| Fa0/24 | R1-HO G0/0 | 802.1Q Trunk |
+| R1-HO | G0/0.10 | 10.10.10.2/26 |
+| R1-HO | G0/0.20 | 10.10.10.66/26 |
+| R1-HO | G0/0.30 | 10.10.10.130/27 |
+| R3-HO | G0/0.10 | 10.10.10.3/26 |
+| R3-HO | G0/0.20 | 10.10.10.67/26 |
+| R3-HO | G0/0.30 | 10.10.10.131/27 |
 
-**SW2-Branch**
-| Interface | Connected Device | Configuration |
-|---|---|---|
-| Fa0/1 | PC4-Team1 | Access VLAN 10 |
-| Fa0/2 | PC5-Extra | Access VLAN 20 |
-| Fa0/24 | R2-Branch G0/0 | 802.1Q Trunk |
+### Branch Office VLANs
 
-### 7. Router-on-a-Stick Configuration
+| VLAN | Department | Network | Subnet Mask | Default Gateway |
+|---|---|---|---|---|
+| 10 | DEV | 10.10.20.0/26 | 255.255.255.192 | 10.10.20.1 |
+| 20 | SUPPORT | 10.10.20.64/26 | 255.255.255.192 | 10.10.20.65 |
 
-Router-on-a-Stick is implemented using subinterfaces on the routers. Each subinterface is assigned to a VLAN using IEEE 802.1Q encapsulation.
+### Router-to-Router Links
+
+| Connection | Interface | IP Address | Network |
+|---|---|---|---|
+| R1-HO to R2-Branch | R1 G0/1 | 10.10.255.1/30 | 10.10.255.0/30 |
+| R1-HO to R2-Branch | R2 G0/1 | 10.10.255.2/30 | 10.10.255.0/30 |
+| R3-HO to R2-Branch | R3 G0/1 | 10.10.255.5/30 | 10.10.255.4/30 |
+| R3-HO to R2-Branch | R2 G0/2 | 10.10.255.6/30 | 10.10.255.4/30 |
+
+## 4. OSPF Dynamic Routing
+
+OSPF was configured using Process ID 1 in Area 0.
+
+The static routes used in Task 2 were removed and replaced with OSPF network advertisements.
+
+### OSPF Configuration Summary
 
 **R1-HO**
-- G0/0.10 — VLAN 10 (DEV)
-- G0/0.20 — VLAN 20 (SUPPORT)
-- G0/0.30 — VLAN 30 (ADMIN)
+- Head Office DEV subnet.
+- Head Office SUPPORT subnet.
+- Head Office ADMIN subnet.
+- R1-HO to R2-Branch link.
 
 **R2-Branch**
-- G0/0.10 — VLAN 10 (DEV)
-- G0/0.20 — VLAN 20 (SUPPORT)
+- Branch DEV subnet.
+- Branch SUPPORT subnet.
+- R1-HO to R2-Branch link.
+- R3-HO to R2-Branch link.
 
-The physical G0/0 interfaces carry tagged VLAN traffic through trunk links.
+**R3-HO**
+- Head Office DEV subnet.
+- Head Office SUPPORT subnet.
+- Head Office ADMIN subnet.
+- R3-HO to R2-Branch link.
+- Head Office VLAN subinterfaces configured as passive OSPF interfaces.
 
-### 8. Static Routing
+### OSPF Neighbour Verification
 
-Static routes are configured between R1-HO and R2-Branch to enable communication between all VLAN subnets.
+The following output was collected from R2-Branch using `show ip ospf neighbor`:
 
-**R1-HO Routes**
-- 10.10.20.0/25 via 10.10.255.2
+| Neighbour Router ID | Neighbour Address | Interface | State |
+|---|---|---|---|
+| 10.10.255.1 | 10.10.255.1 | GigabitEthernet0/1 | FULL/DR |
+| 10.10.255.5 | 10.10.255.5 | GigabitEthernet0/2 | FULL/DR |
 
-**R2-Branch Routes**
-- 10.10.10.0/25 via 10.10.255.1
-- 10.10.10.128/27 via 10.10.255.1
+Both OSPF adjacencies reached the FULL state.
 
-The /25 summary routes cover two adjacent /26 subnets. A separate /27 route on R2-Branch provides connectivity to the Head Office ADMIN VLAN.
+## 5. HSRP Gateway Redundancy
 
-### 9. Connectivity Testing
+HSRP was configured on the three Head Office VLANs to provide virtual default gateways.
 
-Connectivity was verified using ping and traceroute commands.
+### HSRP Configuration
 
-**Gateway Testing**
-- PC1-Dev to 10.10.10.1
-- PC2-Support to 10.10.10.65
-- PC3-Admin to 10.10.10.129
-- PC4-Team1 to 10.10.20.1
-- PC5-Extra to 10.10.20.65
+| VLAN | Virtual IP | R1-HO Priority | R3-HO Priority |
+|---|---|---:|---:|
+| 10 | 10.10.10.1 | 110 | 100 |
+| 20 | 10.10.10.65 | 110 | 100 |
+| 30 | 10.10.10.129 | 110 | 100 |
 
-**Inter-Site Testing**
-- PC1-Dev to PC4-Team1 (10.10.20.10)
+Both routers were configured with preemption.
 
-**Router-to-Router Testing**
-- R1-HO to R2-Branch (10.10.255.2)
-- R2-Branch to R1-HO (10.10.255.1)
+### Normal Operating Condition
 
-**Traceroute**
-- PC1-Dev to 10.10.20.10
+- R1-HO: Active for VLANs 10, 20 and 30.
+- R3-HO: Standby for VLANs 10, 20 and 30.
 
-Gateway and inter-site ping screenshots, along with router ping and ping test records, are stored in the `outputs/` directory.
+### Failover Condition
 
-### Project Structure
+The G0/0 interface on R1-HO was intentionally shut down to simulate a failure of its Head Office LAN connection.
 
-```text
-TaskFlow-Two-Site-Network/
-│
-├── configs/
-│   ├── R1-HO.txt
-│   ├── R2-Branch.txt
-│   ├── SW1-HO.txt
-│   └── SW2-Branch.txt
-│
-├── outputs/
-│   ├── PC1-Gateway-Ping.png
-│   ├── PC2-Gateway-Ping.png
-│   ├── PC3-Gateway-Ping.png
-│   ├── PC4-Gateway-Ping.png
-│   ├── PC5-Gateway-Ping.png
-│   ├── Cross-Site-Ping.png
-│   ├── Traceroute-Test.png
-│   ├── ping-tests.txt
-│   └── router-ping.txt
-│
-├── README.md
-└── TaskFlow-Network.pkt
-```
+After the shutdown:
+- R3-HO became Active for all three VLANs.
+- PC1-Dev temporarily experienced ping timeouts during the transition.
+- Successful ping replies resumed after the failover.
+- Branch networks remained present in R3-HO's OSPF routing table.
 
-### 11. Technologies Used
+### Recovery Condition
+
+After restoring R1-HO's G0/0 interface:
+- R1-HO became Active again.
+- R3-HO returned to Standby.
+- HSRP preemption restored the original active-router preference.
+
+## 6. Connectivity and Failover Testing
+
+| Test | Verification | Result |
+|---|---|---|
+| OSPF neighbours | R2-Branch `show ip ospf neighbor` | PASS — Both neighbours FULL |
+| HSRP before failover | R1-HO `show standby brief` | PASS — R1 Active |
+| HSRP standby state | R3-HO `show standby brief` | PASS — R3 Standby |
+| Ping before failover | PC1-Dev to 10.10.20.10 | PASS — 4/4 replies |
+| HSRP failover | Shutdown R1-HO G0/0 | PASS — R3 became Active |
+| Ping after failover | PC1-Dev to 10.10.20.10 | PASS — Successful replies resumed |
+| Routing after failover | R3-HO `show ip route` | PASS — Branch networks learned through OSPF |
+| HSRP recovery | R1-HO `show standby brief` | PASS — R1 Active again |
+
+### Before-Failover Ping Results
+
+Destination: 10.10.20.10
+
+- Packets sent: 4
+- Packets received: 4
+- Packets lost: 0
+- Packet loss: 0%
+- Minimum round-trip time: 1 ms
+- Maximum round-trip time: 22 ms
+- Average round-trip time: 13 ms
+
+### After-Failover Results
+
+During the router shutdown, temporary ping timeouts were observed. Successful replies resumed after R3-HO became the active gateway.
+
+The failover test demonstrated automatic gateway role transition and restoration of inter-site connectivity.
+
+## 7. Evidence and Configuration Files
+
+The repository contains the following evidence and configuration folders:
+
+**Configurations/**
+- R1-HO.txt
+- R2-Branch.txt
+- R3-HO.txt
+
+**Test-Evidence/**
+- OSPF-Neighbors-R2.txt
+- HSRP-Before-R1.txt
+- HSRP-Before-R3.txt
+- R3-Routing-After-Failover.txt
+- HSRP-After-Restore-R1.txt
+- Ping-Before-Failover.txt
+
+Additional failover screenshots and video evidence should be added when available.
+
+## 8. Technologies Used
 
 - Cisco Packet Tracer
 - Cisco IOS CLI
-- VLAN Configuration
+- OSPF Dynamic Routing
+- OSPF Area 0
+- HSRP Gateway Redundancy
+- VLANs
 - VLSM Subnetting
 - IEEE 802.1Q Trunking
 - Router-on-a-Stick
-- Static Routing
-- Ping and Traceroute
+- Ping and Routing Table Verification
 
-### 12. Conclusion
+## 9. Conclusion
 
-The project demonstrates a segmented two-site office network using VLANs, VLSM, trunk links, Router-on-a-Stick, and static routing. The design provides logical departmental separation and enables communication between Head Office and Branch Office networks.
+Task 3 enhanced the original two-site office network by replacing static routing with OSPF and introducing HSRP gateway redundancy at the Head Office.
 
-### What I Would Change at Scale
+The failover test demonstrated that R3-HO could take over the virtual gateway role when R1-HO's LAN interface was shut down. Successful ping replies resumed, and OSPF routes to the Branch networks remained available through R3-HO.
 
-If a fourth VLAN is added at the Head Office, I would first review the remaining unused IP address space in the existing VLSM plan. The new VLAN could be assigned a suitable subnet from the available leftover block, depending on its host requirements. I would ensure that the new subnet does not overlap with existing DEV, SUPPORT, or ADMIN subnets. I would also configure a new router subinterface, assign the corresponding VLAN ID and gateway IP, and update the routing and documentation where required.
+After restoring R1-HO, HSRP returned the Active role to the primary router.
+
+This implementation demonstrates dynamic routing, gateway redundancy, failover testing and network handover documentation.
+

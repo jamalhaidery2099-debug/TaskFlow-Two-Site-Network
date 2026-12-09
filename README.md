@@ -1,24 +1,22 @@
- 
-
----
-
 # Task 3: OSPF Routing, HSRP Redundancy & Network Failover
 
 ## 1. Project Overview
 
 Task 3 upgrades the existing two-site office network by replacing static routing with Open Shortest Path First (OSPF) and introducing Hot Standby Router Protocol (HSRP) at the Head Office.
 
-A second Head Office router (R3-HO) was added to provide gateway redundancy. HSRP allows the network to maintain gateway availability if the primary router becomes unavailable.
+A second Head Office router (R3-HO) was added to provide gateway redundancy. HSRP provides a virtual default gateway that can be taken over by the standby router if the active router's LAN interface becomes unavailable.
 
 The implementation includes:
+
 - Dynamic routing using OSPF Process 1, Area 0.
 - Two Head Office routers: R1-HO and R3-HO.
 - HSRP redundancy for Head Office VLAN gateways.
 - A dedicated R3-HO to R2-Branch routing link.
 - Failover testing by shutting down the active router's LAN interface.
-- Connectivity verification before and after failover.
+- Connectivity and routing verification before and after failover.
 
 ## 2. Updated Network Topology
+
 ![Task 3 Network Topology](Topology/Task3-Topology.png)
 
 The updated network consists of:
@@ -47,7 +45,7 @@ The updated network consists of:
 - PC4-Team1
 - PC5-Extra
 
-## 3. Updated IP Addressing
+## 3. IP Addressing Scheme
 
 ### Head Office VLANs
 
@@ -88,7 +86,7 @@ The updated network consists of:
 
 OSPF was configured using Process ID 1 in Area 0.
 
-The static routes used in Task 2 were removed and replaced with OSPF network advertisements.
+The static routes previously used in Task 2 were removed and replaced with OSPF network advertisements.
 
 ### OSPF Configuration Summary
 
@@ -113,7 +111,7 @@ The static routes used in Task 2 were removed and replaced with OSPF network adv
 
 ### OSPF Neighbour Verification
 
-The following output was collected from R2-Branch using `show ip ospf neighbor`:
+The following output was collected from R2-Branch using `show ip ospf neighbor`.
 
 | Neighbour Router ID | Neighbour Address | Interface | State |
 |---|---|---|---|
@@ -134,7 +132,7 @@ HSRP was configured on the three Head Office VLANs to provide virtual default ga
 | 20 | 10.10.10.65 | 110 | 100 |
 | 30 | 10.10.10.129 | 110 | 100 |
 
-Both routers were configured with preemption.
+Both routers were configured with HSRP preemption.
 
 ### Normal Operating Condition
 
@@ -146,17 +144,18 @@ Both routers were configured with preemption.
 The G0/0 interface on R1-HO was intentionally shut down to simulate a failure of its Head Office LAN connection.
 
 After the shutdown:
+
 - R3-HO became Active for all three VLANs.
 - PC1-Dev temporarily experienced ping timeouts during the transition.
 - Successful ping replies resumed after the failover.
-- Branch networks remained present in R3-HO's OSPF routing table.
+- Branch networks remained available in R3-HO's OSPF routing table.
 
 ### Recovery Condition
 
 After restoring R1-HO's G0/0 interface:
-- R1-HO became Active again.
-- R3-HO returned to Standby.
-- HSRP preemption restored the original active-router preference.
+
+- R1-HO regained the Active role for all three VLANs.
+- The original HSRP active-router preference was restored through preemption.
 
 ## 6. Connectivity and Failover Testing
 
@@ -167,46 +166,58 @@ After restoring R1-HO's G0/0 interface:
 | HSRP standby state | R3-HO `show standby brief` | PASS — R3 Standby |
 | Ping before failover | PC1-Dev to 10.10.20.10 | PASS — 4/4 replies |
 | HSRP failover | Shutdown R1-HO G0/0 | PASS — R3 became Active |
-| Ping after failover | PC1-Dev to 10.10.20.10 | PASS — Successful replies resumed |
+| Ping after failover | PC1-Dev to 10.10.20.10 | PASS — Successful replies resumed after temporary timeouts |
 | Routing after failover | R3-HO `show ip route` | PASS — Branch networks learned through OSPF |
 | HSRP recovery | R1-HO `show standby brief` | PASS — R1 Active again |
 
 ### Before-Failover Ping Results
 
-Destination: 10.10.20.10
+**Source:** PC1-Dev  
+**Destination:** 10.10.20.10
 
-- Packets sent: 4
-- Packets received: 4
-- Packets lost: 0
-- Packet loss: 0%
-- Minimum round-trip time: 1 ms
-- Maximum round-trip time: 22 ms
-- Average round-trip time: 13 ms
+| Metric | Result |
+|---|---:|
+| Packets Sent | 4 |
+| Packets Received | 4 |
+| Packets Lost | 0 |
+| Packet Loss | 0% |
+| Minimum Round-Trip Time | 1 ms |
+| Maximum Round-Trip Time | 22 ms |
+| Average Round-Trip Time | 13 ms |
 
 ### After-Failover Results
 
-During the router shutdown, temporary ping timeouts were observed. Successful replies resumed after R3-HO became the active gateway.
+During the R1-HO interface shutdown, temporary ping timeouts were observed. Successful replies resumed after R3-HO became the Active gateway.
 
-The failover test demonstrated automatic gateway role transition and restoration of inter-site connectivity.
+The test demonstrated automatic HSRP role transition and recovery of inter-site connectivity. No zero-packet-loss claim is made for the failover event.
 
 ## 7. Evidence and Configuration Files
 
-The repository contains the following evidence and configuration folders:
+The repository includes configuration files and test evidence.
 
-**Configurations/**
-- R1-HO.txt
-- R2-Branch.txt
-- R3-HO.txt
+### Configurations
 
-**Test-Evidence/**
-- OSPF-Neighbors-R2.txt
-- HSRP-Before-R1.txt
-- HSRP-Before-R3.txt
-- R3-Routing-After-Failover.txt
-- HSRP-After-Restore-R1.txt
-- Ping-Before-Failover.txt
+- [R1-HO Configuration](Configurations/R1-HO.txt)
+- [R2-Branch Configuration](Configurations/R2-Branch.txt)
+- [R3-HO Configuration](Configurations/R3-HO.txt)
 
-Additional failover screenshots and video evidence should be added when available.
+### Test Evidence
+
+- [OSPF Neighbours — R2](Test-Evidence/OSPF-Neighbors-R2.txt)
+- [HSRP Before Failover — R1](Test-Evidence/HSRP-Before-R1.txt)
+- [HSRP Before Failover — R3](Test-Evidence/HSRP-Before-R3.txt)
+- [R3 Routing Table After Failover](Test-Evidence/R3-Routing-After-Failover.txt)
+- [HSRP After R1 Restoration](Test-Evidence/HSRP-After-Restore-R1.txt)
+- [Ping Before Failover](Test-Evidence/Ping-Before-Failover.txt)
+
+### Video Demonstration
+
+The failover demonstration video documents the continuous ping test and the HSRP gateway transition.
+
+- Before Failover: `Video/Task3-Before-Failover.mp4`
+- After Failover: `Video/Task3-After-Failover.mp4`
+
+*Update these two paths if the actual uploaded video filenames are different.*
 
 ## 8. Technologies Used
 
@@ -225,9 +236,8 @@ Additional failover screenshots and video evidence should be added when availabl
 
 Task 3 enhanced the original two-site office network by replacing static routing with OSPF and introducing HSRP gateway redundancy at the Head Office.
 
-The failover test demonstrated that R3-HO could take over the virtual gateway role when R1-HO's LAN interface was shut down. Successful ping replies resumed, and OSPF routes to the Branch networks remained available through R3-HO.
+The failover test demonstrated that R3-HO could take over the virtual gateway role when R1-HO's LAN interface was shut down. Although temporary ping timeouts occurred during the transition, successful replies resumed, and OSPF routes to the Branch networks remained available through R3-HO.
 
 After restoring R1-HO, HSRP returned the Active role to the primary router.
 
-This implementation demonstrates dynamic routing, gateway redundancy, failover testing and network handover documentation.
-
+This implementation demonstrates dynamic routing, gateway redundancy, failover testing and structured network handover documentation.

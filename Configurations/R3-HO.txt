@@ -10,18 +10,21 @@ interface GigabitEthernet0/0.10
  encapsulation dot1Q 10
  ip address 10.10.10.3 255.255.255.192
  standby 10 ip 10.10.10.1
+ standby 10 priority 100
  standby 10 preempt
 !
 interface GigabitEthernet0/0.20
  encapsulation dot1Q 20
  ip address 10.10.10.67 255.255.255.192
  standby 20 ip 10.10.10.65
+ standby 20 priority 100
  standby 20 preempt
 !
 interface GigabitEthernet0/0.30
  encapsulation dot1Q 30
  ip address 10.10.10.131 255.255.255.224
  standby 30 ip 10.10.10.129
+ standby 30 priority 100
  standby 30 preempt
 !
 interface GigabitEthernet0/1

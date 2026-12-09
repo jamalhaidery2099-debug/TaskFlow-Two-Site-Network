@@ -84,30 +84,46 @@ The updated network consists of:
 
 ## 4. OSPF Dynamic Routing
 
-OSPF was configured using Process ID 1 in Area 0.
+OSPF (Open Shortest Path First) was configured using Process ID 1 in Area 0.
 
-The static routes previously used in Task 2 were removed and replaced with OSPF network advertisements.
+The static routes previously used in Task 2 were removed and replaced with dynamic OSPF routing.
 
 ### OSPF Configuration Summary
 
 **R1-HO**
-- Head Office DEV subnet.
-- Head Office SUPPORT subnet.
-- Head Office ADMIN subnet.
-- R1-HO to R2-Branch link.
+
+The following networks are advertised through OSPF:
+
+| Network | Wildcard Mask | Area |
+|---|---|---|
+| 10.10.10.0 | 0.0.0.63 | Area 0 |
+| 10.10.10.64 | 0.0.0.63 | Area 0 |
+| 10.10.10.128 | 0.0.0.31 | Area 0 |
+| 10.10.255.0 | 0.0.0.3 | Area 0 |
 
 **R2-Branch**
-- Branch DEV subnet.
-- Branch SUPPORT subnet.
-- R1-HO to R2-Branch link.
-- R3-HO to R2-Branch link.
+
+The following networks are advertised through OSPF:
+
+| Network | Wildcard Mask | Area |
+|---|---|---|
+| 10.10.20.0 | 0.0.0.63 | Area 0 |
+| 10.10.20.64 | 0.0.0.63 | Area 0 |
+| 10.10.255.0 | 0.0.0.3 | Area 0 |
+| 10.10.255.4 | 0.0.0.3 | Area 0 |
 
 **R3-HO**
-- Head Office DEV subnet.
-- Head Office SUPPORT subnet.
-- Head Office ADMIN subnet.
-- R3-HO to R2-Branch link.
-- Head Office VLAN subinterfaces configured as passive OSPF interfaces.
+
+The following networks are advertised through OSPF:
+
+| Network | Wildcard Mask | Area |
+|---|---|---|
+| 10.10.10.0 | 0.0.0.63 | Area 0 |
+| 10.10.10.64 | 0.0.0.63 | Area 0 |
+| 10.10.10.128 | 0.0.0.31 | Area 0 |
+| 10.10.255.4 | 0.0.0.3 | Area 0 |
+
+The Head Office VLAN subinterfaces on R3-HO were configured as passive OSPF interfaces to prevent OSPF neighbour formation on user-facing VLANs while still advertising their networks.
 
 ### OSPF Neighbour Verification
 
@@ -118,7 +134,7 @@ The following output was collected from R2-Branch using `show ip ospf neighbor`.
 | 10.10.255.1 | 10.10.255.1 | GigabitEthernet0/1 | FULL/DR |
 | 10.10.255.5 | 10.10.255.5 | GigabitEthernet0/2 | FULL/DR |
 
-Both OSPF adjacencies reached the FULL state.
+Both OSPF adjacencies reached the FULL state, confirming successful OSPF neighbour relationships between the three routers.
 
 ## 5. HSRP Gateway Redundancy
 

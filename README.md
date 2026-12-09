@@ -120,14 +120,14 @@ The physical G0/0 interfaces carry tagged VLAN traffic through trunk links.
 
 Static routes are configured between R1-HO and R2-Branch to enable communication between all VLAN subnets.
 
-**R1-HO routes**
-- 10.10.20.0/26 via 10.10.255.2
-- 10.10.20.64/26 via 10.10.255.2
+**R1-HO Routes**
+- 10.10.20.0/25 via 10.10.255.2
 
-**R2-Branch routes**
-- 10.10.10.0/26 via 10.10.255.1
-- 10.10.10.64/26 via 10.10.255.1
+**R2-Branch Routes**
+- 10.10.10.0/25 via 10.10.255.1
 - 10.10.10.128/27 via 10.10.255.1
+
+The /25 summary routes cover two adjacent /26 subnets. A separate /27 route on R2-Branch provides connectivity to the Head Office ADMIN VLAN.
 
 ### 9. Connectivity Testing
 

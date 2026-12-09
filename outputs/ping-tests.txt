@@ -153,7 +153,6 @@ Approximate round trip times in milli-seconds:
 
 C:\>
 
-```text
 ==================================================
 TEST 8 - Cross-Site PC-to-PC Connectivity
 ==================================================
@@ -176,7 +175,8 @@ Approximate round trip times in milli-seconds:
     Minimum = 1ms, Maximum = 22ms, Average = 13ms
 
 C:\>
-```
+
+
 
 
 ```

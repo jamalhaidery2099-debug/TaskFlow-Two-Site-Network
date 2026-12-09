@@ -1,7 +1,8 @@
+```text
 TASK 2 - PING TEST RESULTS
 
 ==================================================
-TEST 1
+TEST 1 - Branch VLAN 20 Gateway
 ==================================================
 
 Packet Tracer PC Command Line 1.0
@@ -23,7 +24,7 @@ C:\>
 
 
 ==================================================
-TEST 2
+TEST 2 - Branch VLAN 10 Gateway
 ==================================================
 
 Packet Tracer PC Command Line 1.0
@@ -45,7 +46,7 @@ C:\>
 
 
 ==================================================
-TEST 3
+TEST 3 - Head Office VLAN 30 Gateway
 ==================================================
 
 Packet Tracer PC Command Line 1.0
@@ -67,7 +68,7 @@ C:\>
 
 
 ==================================================
-TEST 4
+TEST 4 - Head Office VLAN 20 Gateway
 ==================================================
 
 Packet Tracer PC Command Line 1.0
@@ -78,8 +79,36 @@ Pinging 10.10.10.65 with 32 bytes of data:
 Reply from 10.10.10.65: bytes=32 time=1ms TTL=255
 Reply from 10.10.10.65: bytes=32 time=1ms TTL=255
 Reply from 10.10.10.65: bytes=32 time=1ms TTL=255
-Reply from 10.10.10
+Reply from 10.10.10.65: bytes=32 time=1ms TTL=255
 
+Ping statistics for 10.10.10.65:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 3ms, Average = 0ms
+
+C:\>
+
+
+==================================================
+TEST 5 - Head Office VLAN 10 Gateway
+==================================================
+
+Packet Tracer PC Command Line 1.0
+C:\>ping 10.10.10.1
+
+Pinging 10.10.10.1 with 32 bytes of data:
+
+Reply from 10.10.10.1: bytes=32 time=1ms TTL=255
+Reply from 10.10.10.1: bytes=32 time=1ms TTL=255
+Reply from 10.10.10.1: bytes=32 time=1ms TTL=255
+Reply from 10.10.10.1: bytes=32 time=1ms TTL=255
+
+Ping statistics for 10.10.10.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
 
 
 ==================================================
@@ -102,3 +131,4 @@ Approximate round trip times in milli-seconds:
     Minimum = 0ms, Maximum = 0ms, Average = 0ms
 
 C:\>
+```

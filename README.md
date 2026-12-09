@@ -193,3 +193,7 @@ TaskFlow-Two-Site-Network/
 ### 12. Conclusion
 
 The project demonstrates a segmented two-site office network using VLANs, VLSM, trunk links, Router-on-a-Stick, and static routing. The design provides logical departmental separation and enables communication between Head Office and Branch Office networks.
+
+### What I Would Change at Scale
+
+If a fourth VLAN is added at the Head Office, I would first review the remaining unused IP address space in the existing VLSM plan. The new VLAN could be assigned a suitable subnet from the available leftover block, depending on its host requirements. I would ensure that the new subnet does not overlap with existing DEV, SUPPORT, or ADMIN subnets. I would also configure a new router subinterface, assign the corresponding VLAN ID and gateway IP, and update the routing and documentation where required.

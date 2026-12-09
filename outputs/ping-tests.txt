@@ -153,5 +153,30 @@ Approximate round trip times in milli-seconds:
 
 C:\>
 
+```text
+==================================================
+TEST 8 - Cross-Site PC-to-PC Connectivity
+==================================================
+
+Source PC: PC1-Dev (10.10.10.10)
+Destination PC: PC4-Team1 (10.10.20.10)
+
+C:\>ping 10.10.20.10
+
+Pinging 10.10.20.10 with 32 bytes of data:
+
+Reply from 10.10.20.10: bytes=32 time=1ms TTL=126
+Reply from 10.10.20.10: bytes=32 time=22ms TTL=126
+Reply from 10.10.20.10: bytes=32 time=16ms TTL=126
+Reply from 10.10.20.10: bytes=32 time=16ms TTL=126
+
+Ping statistics for 10.10.20.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 1ms, Maximum = 22ms, Average = 13ms
+
+C:\>
+```
+
 
 ```

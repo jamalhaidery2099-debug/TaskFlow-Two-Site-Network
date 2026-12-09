@@ -152,8 +152,9 @@ Connectivity was verified using ping and traceroute commands.
 
 Gateway and inter-site ping screenshots, along with router ping and ping test records, are stored in the `outputs/` directory.
 
-### 10. Project Structure
+### Project Structure
 
+```text
 TaskFlow-Two-Site-Network/
 │
 ├── configs/
@@ -175,6 +176,7 @@ TaskFlow-Two-Site-Network/
 │
 ├── README.md
 └── TaskFlow-Network.pkt
+```
 
 ### 11. Technologies Used
 

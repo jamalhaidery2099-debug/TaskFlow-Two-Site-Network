@@ -1,18 +1,52 @@
 TASK 2 - PING TEST RESULTS
 
+GATEWAY PING TESTS
+
 Test 1:
+Source: PC1-Dev
+Destination: Default Gateway
+Destination IP: 10.10.10.1
+Result: Successful
+
+Test 2:
+Source: PC2-Support
+Destination: Default Gateway
+Destination IP: 10.10.10.65
+Result: Successful
+
+Test 3:
+Source: PC3-Admin
+Destination: Default Gateway
+Destination IP: 10.10.10.129
+Result: Successful
+
+Test 4:
+Source: PC4-Team1
+Destination: Default Gateway
+Destination IP: 10.10.20.1
+Result: Successful
+
+Test 5:
+Source: PC5-Extra
+Destination: Default Gateway
+Destination IP: 10.10.20.65
+Result: Successful
+
+CROSS-SITE PING TESTS
+
+Test 6:
 Source: PC1-Dev
 Destination: PC4-Team1
 Destination IP: 10.10.20.10
 Result: Successful
 
-Test 2:
+Test 7:
 Source: PC2-Support
 Destination: PC4-Team1
 Destination IP: 10.10.20.10
 Result: Successful
 
-Test 3:
+Test 8:
 Source: PC3-Admin
 Destination: PC4-Team1
 Destination IP: 10.10.20.10

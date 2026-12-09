@@ -40,6 +40,7 @@ The network consists of:
 | Branch | 20 | SUPPORT | Support |
 
 VLANs logically separate departments and reduce unnecessary broadcast traffic.
+VLAN IDs are locally significant at each site. Although VLAN 10 is used at both Head Office and Branch, each site has its own separate IP subnet (10.10.10.0/26 at Head Office and 10.10.20.0/26 at Branch). The same VLAN ID does not mean the VLAN is extended between the two sites.
 
 ### 4. VLSM Subnetting
 

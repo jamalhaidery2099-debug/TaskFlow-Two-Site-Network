@@ -131,7 +131,7 @@ The /25 summary routes cover two adjacent /26 subnets. A separate /27 route on R
 
 ### 9. Connectivity Testing
 
-Connectivity was tested using ping and traceroute commands.
+Connectivity was verified using ping and traceroute commands.
 
 **Gateway Testing**
 - PC1-Dev to 10.10.10.1
@@ -141,17 +141,19 @@ Connectivity was tested using ping and traceroute commands.
 - PC5-Extra to 10.10.20.65
 
 **Inter-Site Testing**
-- PC1-Dev to PC4-Team1
-- PC4-Team1 to PC1-Dev
+- PC1-Dev to PC4-Team1 (10.10.20.10)
+
+**Router-to-Router Testing**
+- R1-HO to R2-Branch (10.10.255.2)
+- R2-Branch to R1-HO (10.10.255.1)
 
 **Traceroute**
 - PC1-Dev to 10.10.20.10
 
-Screenshots of the connectivity tests are stored in the `outputs/` directory.
+Gateway and inter-site ping screenshots, along with router ping and ping test records, are stored in the `outputs/` directory.
 
 ### 10. Project Structure
 
-```text
 TaskFlow-Two-Site-Network/
 │
 ├── configs/
@@ -162,12 +164,17 @@ TaskFlow-Two-Site-Network/
 │
 ├── outputs/
 │   ├── PC1-Gateway-Ping.png
+│   ├── PC2-Gateway-Ping.png
+│   ├── PC3-Gateway-Ping.png
+│   ├── PC4-Gateway-Ping.png
+│   ├── PC5-Gateway-Ping.png
 │   ├── Cross-Site-Ping.png
-│   └── Traceroute-Test.png
+│   ├── Traceroute-Test.png
+│   ├── ping-tests.txt
+│   └── router-ping.txt
 │
 ├── README.md
 └── TaskFlow-Network.pkt
-```
 
 ### 11. Technologies Used
 

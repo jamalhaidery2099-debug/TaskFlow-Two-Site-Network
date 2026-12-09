@@ -19,6 +19,7 @@ The implementation includes:
 - Connectivity verification before and after failover.
 
 ## 2. Updated Network Topology
+![Task 3 Network Topology](Topology/Task3-Topology.png)
 
 The updated network consists of:
 

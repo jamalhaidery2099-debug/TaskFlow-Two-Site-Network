@@ -1,1 +1,29 @@
+```text
+TASK 3: OSPF Routing, HSRP Redundancy & Network Failover
 
+Test Name: Routing Table on R2 Before R1-HO Shutdown
+Device: R2-Branch
+Command: show ip route
+
+OBSERVATION:
+Before the failover test, R2-Branch had OSPF routes
+to the Head Office VLAN networks through R1-HO.
+
+Head Office Networks:
+10.10.10.0/26
+10.10.10.64/26
+10.10.10.128/27
+
+Next-Hop Router: R1-HO
+Next-Hop IP: 10.10.255.1
+
+Routing Protocol: OSPF
+OSPF Process: 1
+OSPF Area: 0
+
+RESULT: PASS
+
+Conclusion:
+R2-Branch successfully learned the Head Office
+network routes through R1-HO before the failover test.
+```

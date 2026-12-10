@@ -1,1 +1,26 @@
 
+TASK 3 - HSRP FAILOVER VERIFICATION
+
+Device: R3-HO
+Command: show standby brief
+
+VLAN 10:
+Virtual IP: 10.10.10.1
+Priority: 100
+State: Active
+
+VLAN 20:
+Virtual IP: 10.10.10.65
+Priority: 100
+State: Active
+
+VLAN 30:
+Virtual IP: 10.10.10.129
+Priority: 100
+State: Active
+
+Observation:
+R1-HO interface GigabitEthernet0/0 was shut down.
+R3-HO became Active for all three VLANs.
+
+Result: HSRP failover successfully verified.

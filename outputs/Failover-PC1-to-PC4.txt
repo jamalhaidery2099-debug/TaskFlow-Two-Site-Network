@@ -1,1 +1,31 @@
+```text
+TASK 3: OSPF Routing, HSRP Redundancy & Network Failover
 
+Test Name: Continuous Ping During HSRP Failover
+Source Device: PC1-Dev
+Destination Device: PC4-Team1
+Destination IP: 10.10.20.10
+
+PING TEST RESULTS:
+Packets Sent: 66
+Packets Received: 62
+Packets Lost: 4
+Packet Loss: 7%
+
+Minimum Round-Trip Time: 0 ms
+Maximum Round-Trip Time: 105 ms
+Average Round-Trip Time: 14 ms
+
+FAILOVER OBSERVATION:
+During the test, the G0/0 interface of R1-HO was shut down.
+R3-HO became the Active HSRP router for VLAN 10, VLAN 20, and VLAN 30.
+
+Temporary ping timeouts occurred during the failover process.
+After R3-HO became Active, successful ping replies resumed.
+
+FINAL RESULT: PASS
+
+Conclusion:
+HSRP failover was successful. Network connectivity between
+PC1-Dev and PC4-Team1 was restored through R3-HO.
+```

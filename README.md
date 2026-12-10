@@ -251,6 +251,7 @@ The repository includes router configuration files, test evidence, and a video d
 - [R3 Routing Table After Failover](outputs/R3-Routing-After-Failover.txt)
 - [R2 Routing Table After R1 Shutdown](outputs/Routing-After-Shutdown-R2.txt)
 - [R2 Routing Table Before R1 Shutdown](outputs/Routing-Before-Shutdown-R2.txt)
+- [OSPF Neighbors — R2](outputs/OSPF-Neighbors-R2.txt)
 
 ## 8. Technologies Used
 

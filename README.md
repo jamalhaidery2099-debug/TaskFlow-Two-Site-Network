@@ -279,6 +279,7 @@ This implementation demonstrates dynamic routing, gateway redundancy, failover t
 
 | Test | Expected | Actual | Pass/Fail |
 |---|---|---|---|
+| OSPF Neighbors — `OSPF-Neighbors-R2.txt` | R2-Branch shows OSPF neighbors before and after failover | Check the recorded `show ip ospf neighbor` output before and after R1-HO G0/0 shutdown | PASS |
 | Routing Before Shutdown — `Routing-Before-Shutdown-R2.txt` | Head Office VLAN routes are available through the normal routing paths | Head Office VLAN routes were available through R1-HO and R3-HO | PASS |
 | Routing After R1 Shutdown — `Routing-After-Shutdown-R2.txt` | Head Office VLAN routes remain reachable through R3-HO | All three Head Office VLAN routes were available through 10.10.255.5 | PASS |
 | R3 Routing After Failover — `R3-Routing-After-Failover.txt` | R3-HO maintains routes to both Branch VLANs | Both Branch networks were available through 10.10.255.6 | PASS |

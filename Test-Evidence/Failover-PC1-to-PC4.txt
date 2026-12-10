@@ -1,0 +1,12 @@
+Ping statistics for 10.10.20.10:
+
+Packets: Sent = 66, Received = 62, Lost = 4 (7% loss),
+
+Approximate round trip times in milli-seconds:
+Minimum = 0ms, Maximum = 105ms, Average = 14ms
+
+Observation:
+R1-HO interface GigabitEthernet0/0 was shut down.
+R3-HO became Active for all three VLANs.
+
+Result: HSRP failover successfully verified.

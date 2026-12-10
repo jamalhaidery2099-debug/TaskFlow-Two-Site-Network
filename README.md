@@ -279,6 +279,21 @@ The failover demonstration video documents the continuous ping test and the HSRP
 - Router-on-a-Stick
 - Ping and Routing Table Verification
 
+## 9. Test Results
+
+| Test | Expected | Actual | Pass/Fail |
+|---|---|---|---|
+| OSPF Neighbour Formation — `OSPF-Neighbors-Before-Shutdown.txt` | R1 and R3 neighbours reach FULL state | Both neighbours reached FULL/BDR on R2 | PASS |
+| Routing Before Shutdown — `Routing-Before-Shutdown-R2.txt` | Head Office VLAN routes available through R1 and R3 | All three VLAN routes were learned through both next hops | PASS |
+| OSPF Neighbours After R1 LAN Shutdown — `OSPF-Neighbors-After-Shutdown-R2.txt` | Router-to-router OSPF adjacencies remain available | Both R1 and R3 neighbours remained FULL because R1 G0/1 was not shut down | PASS |
+| Routing After R1 LAN Shutdown — `Routing-After-Shutdown-R2.txt` | Head Office VLAN routes use the remaining R3 path | All three VLAN routes were available through R3 (10.10.255.5) only | PASS |
+| HSRP Failover — `HSRP-During-Failover-R3.txt` | R3 becomes Active Gateway when R1 LAN interface is shut down | R3 became Active for VLAN 10, 20 and 30 | PASS |
+| PC1-to-PC4 Ping During Failover — `Failover-PC1-to-PC4.txt` | PC1 continues reaching PC4 after temporary convergence interruption | 66 packets sent, 62 received, 4 lost (7% packet loss); replies resumed | PASS |
+| HSRP Recovery — `HSRP-After-Restore-R1.txt` | R1 returns as Active Gateway after restoration | R1 became Active for all three VLANs | PASS |
+| Routing After Failover — `R3-Routing-After-Failover.txt` | R3 has routes to Branch networks | Both Branch VLAN routes were present through R2 | PASS |
+
+**Note:** The OSPF neighbour adjacency between R2 and R1 remained FULL because the test shut down R1's LAN interface (G0/0), not its router-to-router link (G0/1). The route table confirmed that traffic to the Head Office VLANs used R3 after the shutdown.
+
 ## 9. Conclusion
 
 Task 3 enhanced the original two-site office network by replacing static routing with OSPF and introducing HSRP gateway redundancy at the Head Office.

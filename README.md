@@ -182,9 +182,10 @@ After restoring R1-HO's G0/0 interface:
 | HSRP standby state | R3-HO `show standby brief` | PASS — R3 Standby |
 | Ping before failover | PC1-Dev to 10.10.20.10 | PASS — 4/4 replies |
 | HSRP failover | Shutdown R1-HO G0/0 | PASS — R3 became Active |
-| Ping after failover | PC1-Dev to 10.10.20.10 | PASS — Successful replies resumed after temporary timeouts |
+| Ping during failover | PC1-Dev to 10.10.20.10 | PASS — Replies resumed after temporary timeouts |
 | Routing after failover | R3-HO `show ip route` | PASS — Branch networks learned through OSPF |
 | HSRP recovery | R1-HO `show standby brief` | PASS — R1 Active again |
+| Ping after recovery | PC1-Dev to 10.10.20.10 | PASS — Successful replies |
 
 ### Before-Failover Ping Results
 
@@ -201,11 +202,38 @@ After restoring R1-HO's G0/0 interface:
 | Maximum Round-Trip Time | 22 ms |
 | Average Round-Trip Time | 13 ms |
 
-### After-Failover Results
+### During-Failover Ping Results
+
+**Source:** PC1-Dev  
+**Destination:** PC4-Team1 (10.10.20.10)
+
+| Metric | Result |
+|---|---:|
+| Packets Sent | 66 |
+| Packets Received | 62 |
+| Packets Lost | 4 |
+| Packet Loss | 7% |
+| Minimum Round-Trip Time | 0 ms |
+| Maximum Round-Trip Time | 105 ms |
+| Average Round-Trip Time | 14 ms |
 
 During the R1-HO interface shutdown, temporary ping timeouts were observed. Successful replies resumed after R3-HO became the Active gateway.
 
-The test demonstrated automatic HSRP role transition and recovery of inter-site connectivity. No zero-packet-loss claim is made for the failover event.
+### HSRP Failover Verification
+
+After R1-HO's GigabitEthernet0/0 interface was shut down, R3-HO became Active for all three Head Office VLANs:
+
+- VLAN 10 — 10.10.10.1
+- VLAN 20 — 10.10.10.65
+- VLAN 30 — 10.10.10.129
+
+### Recovery Verification
+
+After R1-HO's GigabitEthernet0/0 interface was restored, R1-HO returned to the Active Gateway role for all three VLANs with priority 110.
+
+A final ping test from PC1-Dev to PC4-Team1 confirmed that connectivity was successful after recovery.
+
+The tests demonstrated HSRP failover, OSPF routing continuity, and restoration of the original Active Gateway. A temporary packet loss of 7% was recorded during the failover test.
 
 ## 7. Evidence and Configuration Files
 

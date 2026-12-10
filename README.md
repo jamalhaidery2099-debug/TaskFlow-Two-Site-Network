@@ -302,4 +302,7 @@ This implementation demonstrates dynamic routing, gateway redundancy, failover t
 | HSRP Recovery — `HSRP-After-Restore-R1.txt` | R1-HO regains the Active role after its LAN interface is restored | R1-HO became Active for VLANs 10, 20 and 30 | PASS |
 | Routing After Failover on R3 — `R3-Routing-After-Failover.txt` | R3-HO has OSPF routes to both Branch VLANs | Both Branch networks, 10.10.20.0/26 and 10.10.20.64/26, were available through 10.10.255.6 | PASS |
 
+
+[Watch Failover Demonstration](Video/Task3-After-Failover.mp4)
+
 **Note:** OSPF neighbours between R2-Branch and both Head Office routers remained FULL because only R1-HO G0/0 was shut down. R1-HO G0/1 remained operational. During the failover ping test, 7% packet loss occurred temporarily, but successful replies resumed after R3-HO became Active.

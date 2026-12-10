@@ -1,1 +1,32 @@
+```text
+TASK 3: OSPF Routing, HSRP Redundancy & Network Failover
 
+Test Name: Routing Table on R2 After R1-HO Shutdown
+Device: R2-Branch
+Command: show ip route
+
+OBSERVATION:
+After the G0/0 interface of R1-HO was shut down,
+R2-Branch continued to maintain OSPF connectivity
+with R3-HO.
+
+Head Office VLAN routes were available through R3-HO.
+
+Head Office Networks:
+10.10.10.0/26
+10.10.10.64/26
+10.10.10.128/27
+
+Next-Hop Router: R3-HO
+Next-Hop IP: 10.10.255.5
+
+Routing Protocol: OSPF
+OSPF Process: 1
+OSPF Area: 0
+
+RESULT: PASS
+
+Conclusion:
+R2-Branch used R3-HO as the available path to reach
+the Head Office networks after R1-HO shutdown.
+```

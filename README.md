@@ -131,8 +131,8 @@ The following output was collected from R2-Branch using `show ip ospf neighbor`.
 
 | Neighbour Router ID | Neighbour Address | Interface | State |
 |---|---|---|---|
-| 10.10.255.1 | 10.10.255.1 | GigabitEthernet0/1 | FULL/DR |
-| 10.10.255.5 | 10.10.255.5 | GigabitEthernet0/2 | FULL/DR |
+| 10.10.255.1 | 10.10.255.1 | GigabitEthernet0/1 | FULL/BDR |
+| 10.10.255.5 | 10.10.255.5 | GigabitEthernet0/2 | FULL/BDR |
 
 Both OSPF adjacencies reached the FULL state, confirming successful OSPF neighbour relationships between the three routers.
 
@@ -241,21 +241,21 @@ The repository includes configuration files and test evidence.
 
 ### Configurations
 
-- [R1-HO Configuration](Configurations/R1-HO.txt)
-- [R2-Branch Configuration](Configurations/R2-Branch.txt)
-- [R3-HO Configuration](Configurations/R3-HO.txt)
+- [R1-HO Configuration](configs/R1-HO.txt)
+- [R2-Branch Configuration](configs/R2-Branch.txt)
+- [R3-HO Configuration](configs/R3-HO.txt)
 
 ### Test Evidence
 
-- [OSPF Neighbours — R2](Test-Evidence/OSPF-Neighbors-R2.txt)
-- [HSRP Before Failover — R1](Test-Evidence/HSRP-Before-R1.txt)
-- [HSRP Before Failover — R3](Test-Evidence/HSRP-Before-R3.txt)
-- [Ping Before Failover](Test-Evidence/Ping-Before-Failover.txt)
-- [Continuous Ping During Failover](Test-Evidence/Failover-PC1-to-PC4.txt)
-- [HSRP During Failover — R3](Test-Evidence/HSRP-During-Failover-R3.txt)
-- [R3 Routing Table After Failover](Test-Evidence/R3-Routing-After-Failover.txt)
-- [HSRP After R1 Restoration](Test-Evidence/HSRP-After-Restore-R1.txt)
-- [Ping After Recovery](Test-Evidence/Ping-After-Recovery-PC1-to-PC4)
+- [OSPF Neighbours — R2](outputs/OSPF-Neighbors-R2.txt)
+- [HSRP Before Failover — R1](outputs/HSRP-Before-R1.txt)
+- [HSRP Before Failover — R3](outputs/HSRP-Before-R3.txt)
+- [Ping Before Failover](outputs/Ping-Before-Failover.txt)
+- [Continuous Ping During Failover](outputs/Failover-PC1-to-PC4.txt)
+- [HSRP During Failover — R3](outputs/HSRP-During-Failover-R3.txt)
+- [R3 Routing Table After Failover](outputs/R3-Routing-After-Failover.txt)
+- [HSRP After R1 Restoration](outputs/HSRP-After-Restore-R1.txt)
+- [Ping After Recovery](outputs/Ping-After-Recovery-PC1-to-PC4)
 
 ### Video Demonstration
 
@@ -279,27 +279,27 @@ The failover demonstration video documents the continuous ping test and the HSRP
 - Router-on-a-Stick
 - Ping and Routing Table Verification
 
-## 9. Test Results
-
-| Test | Expected | Actual | Pass/Fail |
-|---|---|---|---|
-| OSPF Neighbour Formation — `OSPF-Neighbors-Before-Shutdown.txt` | R1 and R3 neighbours reach FULL state | Both neighbours reached FULL/BDR on R2 | PASS |
-| Routing Before Shutdown — `Routing-Before-Shutdown-R2.txt` | Head Office VLAN routes available through R1 and R3 | All three VLAN routes were learned through both next hops | PASS |
-| OSPF Neighbours After R1 LAN Shutdown — `OSPF-Neighbors-After-Shutdown-R2.txt` | Router-to-router OSPF adjacencies remain available | Both R1 and R3 neighbours remained FULL because R1 G0/1 was not shut down | PASS |
-| Routing After R1 LAN Shutdown — `Routing-After-Shutdown-R2.txt` | Head Office VLAN routes use the remaining R3 path | All three VLAN routes were available through R3 (10.10.255.5) only | PASS |
-| HSRP Failover — `HSRP-During-Failover-R3.txt` | R3 becomes Active Gateway when R1 LAN interface is shut down | R3 became Active for VLAN 10, 20 and 30 | PASS |
-| PC1-to-PC4 Ping During Failover — `Failover-PC1-to-PC4.txt` | PC1 continues reaching PC4 after temporary convergence interruption | 66 packets sent, 62 received, 4 lost (7% packet loss); replies resumed | PASS |
-| HSRP Recovery — `HSRP-After-Restore-R1.txt` | R1 returns as Active Gateway after restoration | R1 became Active for all three VLANs | PASS |
-| Routing After Failover — `R3-Routing-After-Failover.txt` | R3 has routes to Branch networks | Both Branch VLAN routes were present through R2 | PASS |
-
-**Note:** The OSPF neighbour adjacency between R2 and R1 remained FULL because the test shut down R1's LAN interface (G0/0), not its router-to-router link (G0/1). The route table confirmed that traffic to the Head Office VLANs used R3 after the shutdown.
-
 ## 9. Conclusion
 
 Task 3 enhanced the original two-site office network by replacing static routing with OSPF and introducing HSRP gateway redundancy at the Head Office.
 
-The failover test demonstrated that R3-HO could take over the virtual gateway role when R1-HO's LAN interface was shut down. Although temporary ping timeouts occurred during the transition, successful replies resumed, and OSPF routes to the Branch networks remained available through R3-HO.
+The failover test demonstrated that R3-HO could take over the virtual gateway role when R1-HO's LAN interface was shut down. Temporary ping timeouts occurred during the transition, after which successful replies resumed. The R2-Branch routing table confirmed that the Head Office VLAN routes were then available through R3-HO.
 
 After restoring R1-HO, HSRP returned the Active role to the primary router.
 
 This implementation demonstrates dynamic routing, gateway redundancy, failover testing and structured network handover documentation.
+
+## 10. Test Results — Handover Summary
+
+| Test | Expected | Actual | Pass/Fail |
+|---|---|---|---|
+| OSPF neighbours before shutdown — `OSPF-Neighbors-Before-Shutdown.txt` | R2-Branch forms FULL adjacencies with R1-HO and R3-HO | Both neighbours were FULL/BDR: 10.10.255.1 on G0/1 and 10.10.255.5 on G0/2 | PASS |
+| Routing table before shutdown — `Routing-Before-Shutdown-R2.txt` | All three Head Office VLAN routes are available through both Head Office routers | 10.10.10.0/26, 10.10.10.64/26 and 10.10.10.128/27 each had next hops through 10.10.255.1 and 10.10.255.5 | PASS |
+| OSPF neighbours after R1 LAN shutdown — `OSPF-Neighbors-After-Shutdown-R2.txt` | Router-to-router OSPF adjacencies remain up because R1 G0/1 remains enabled | Both neighbours remained FULL/BDR; the test shut down R1 G0/0, not the R1–R2 routing link | PASS |
+| Routing table after R1 LAN shutdown — `Routing-After-Shutdown-R2.txt` | Head Office VLAN routes remain reachable through the surviving R3 path | All three Head Office VLAN routes were present through 10.10.255.5 only | PASS |
+| HSRP failover — `HSRP-During-Failover-R3.txt` | R3-HO becomes Active for all Head Office VLANs when R1-HO G0/0 is shut down | R3-HO was Active for VLANs 10, 20 and 30 | PASS |
+| PC1-to-PC4 continuous ping during failover — `Failover-PC1-to-PC4.txt` | Ping resumes after the gateway transition | 66 packets sent, 62 received and 4 lost (7% packet loss); successful replies resumed | PASS |
+| HSRP recovery — `HSRP-After-Restore-R1.txt` | R1-HO regains the Active role after its LAN interface is restored | R1-HO was Active for VLANs 10, 20 and 30 | PASS |
+| Routing after failover on R3 — `R3-Routing-After-Failover.txt` | R3-HO has OSPF routes to both Branch VLANs | 10.10.20.0/26 and 10.10.20.64/26 were present through 10.10.255.6 | PASS |
+
+**Evidence folder note:** The repository's required folder names are `configs/` and `outputs/`. Save the evidence files listed in this table under `outputs/` and ensure the matching files exist before submission. The OSPF neighbour adjacencies between R2 and both Head Office routers are expected to remain FULL during this specific test because only R1-HO G0/0 was shut down; R1-HO G0/1 remained operational.

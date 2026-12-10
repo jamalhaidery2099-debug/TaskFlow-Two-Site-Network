@@ -250,9 +250,12 @@ The repository includes configuration files and test evidence.
 - [OSPF Neighbours — R2](Test-Evidence/OSPF-Neighbors-R2.txt)
 - [HSRP Before Failover — R1](Test-Evidence/HSRP-Before-R1.txt)
 - [HSRP Before Failover — R3](Test-Evidence/HSRP-Before-R3.txt)
+- [Ping Before Failover](Test-Evidence/Ping-Before-Failover.txt)
+- [Continuous Ping During Failover](Test-Evidence/Failover-PC1-to-PC4.txt)
+- [HSRP During Failover — R3](Test-Evidence/HSRP-During-Failover-R3.txt)
 - [R3 Routing Table After Failover](Test-Evidence/R3-Routing-After-Failover.txt)
 - [HSRP After R1 Restoration](Test-Evidence/HSRP-After-Restore-R1.txt)
-- [Ping Before Failover](Test-Evidence/Ping-Before-Failover.txt)
+- [Ping After Recovery](Test-Evidence/Ping-After-Recovery-PC1-to-PC4)
 
 ### Video Demonstration
 
